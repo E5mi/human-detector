@@ -105,7 +105,7 @@ class HumanDetectorApp(QWidget):
 
         self.show_boxes_checkbox = QCheckBox("Show detections")
         self.show_boxes_checkbox.setChecked(True)
-        self.show_boxes_checkbox.stateChanged.connect(self.render_image)
+        self.show_boxes_checkbox.stateChanged.connect(self.render_detections)
 
     def _setup_layout(self):
         layout = QVBoxLayout(self)
@@ -129,7 +129,7 @@ class HumanDetectorApp(QWidget):
 
     def _setup_connections(self):
         self.load_btn.clicked.connect(self.load_image)
-        self.precision_box.currentIndexChanged.connect(self.update_detection)
+        self.precision_box.currentIndexChanged.connect(self.run_detection)
 
     # --- Detection pipeline ---
 
@@ -147,9 +147,9 @@ class HumanDetectorApp(QWidget):
             return
 
         self.original_image = image
-        self.update_detection()
+        self.run_detection()
 
-    def update_detection(self):
+    def run_detection(self):
         if self.original_image is None:
             return
         
@@ -171,12 +171,12 @@ class HumanDetectorApp(QWidget):
                     self.detections.append((x1, y1, x2, y2, conf))
                     count += 1
 
-        self.render_image()
+        self.render_detections()
         mode = self.precision_box.currentText()
         self.status_label.setText(
             f"Detected: {count} person(s) — {mode} mode, (confidence ≥ {conf_threshold:.2f})")
 
-    def render_image(self):
+    def render_detections(self):
         if self.original_image is None:
             return
 
