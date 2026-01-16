@@ -92,5 +92,5 @@ Changing sensitivity only affects confidence filtering. The model itself is not 
 
 ## License
 
-This project is provided as-is. Use and modify freely.
-
+This project is licensed under the Apache License 2.0.
+See the LICENSE file for details.
